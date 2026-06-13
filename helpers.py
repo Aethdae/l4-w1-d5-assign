@@ -4,7 +4,7 @@ seed_data = [
     {
         "Example Item": {
         "recipe": {"Stick": 3, "Banana": 2}, 
-        "output": 1
+        "quantity": 1
         }
     }
 ]
@@ -48,10 +48,11 @@ def show_recipes():
             for item in data:
                 for key in item.keys():
                     print(key)
-                    print("-------------")
+                    print(f"Produces: {item.get(key).get("quantity")}")
+                    print("░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░")
                     for ingredient in item.get(key).get("recipe"):
                         print(f"{ingredient}: {item.get(key).get("recipe")[ingredient]}")
-                    print("")
+                    print("--------------------------------")
 
     except FileNotFoundError:
         print("File not found!")
